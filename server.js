@@ -1,36 +1,33 @@
-const http = require('http');
+import http from 'http';
+import { crearArchivo } from './crear.js';
+import { leerArchivo } from './leer.js';
+import { agregarRegistro } from './modificar.js';
+import { eliminarArchivo } from './borrar.js';
 
 const server = http.createServer((req, res) => {
-    
-    if (req.url === '/' && req.method === 'GET') {
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'text/plain');
-        res.end('Hola mi héro n');
 
-    } else if (req.url === '/about' && req.method === 'GET') {
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'text/plain');
-        res.end('Acerca de mi héro n');
+    if (req.url === '/crear') {
+        crearArchivo();
+        res.end("Archivo creado");
 
-    } else if (req.url === '/contact' && req.method === 'GET') {
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'text/plain');
-        res.end('Contacto mi héro n');
+    } else if (req.url === '/leer') {
+        leerArchivo();
+        res.end("Archivo leído (mira la consola)");
 
-    } else if (req.url === '/services' && req.method === 'GET') {
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'text/plain');
-        res.end('Servicios mi héro n');
+    } else if (req.url === '/modificar') {
+        agregarRegistro("Nuevo registro agregado");
+        res.end("Registro agregado");
+
+    } else if (req.url === '/borrar') {
+        eliminarArchivo();
+        res.end("Archivo borrado");
 
     } else {
-        res.statusCode = 404;
-        res.setHeader('Content-Type', 'text/plain');
-        res.end('404 No encontrado mi héro n');
+        res.end("Ruta no encontrada");
     }
+
 });
 
-const PORT = process.env.PORT || 3000;
-
-server.listen(PORT, () => {
-    console.log(`El servidor está corriendo en http://localhost:${PORT}/`);
+server.listen(3000, () => {
+    console.log(`Servidor en http://localhost:3000`);
 });
